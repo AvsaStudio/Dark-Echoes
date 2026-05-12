@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { episodeList } from "./data";
 
-function EpisodeList({ episodes, slectedEpisode, onSelectEpisode }) {
+// Shows all episodes
+function EpisodeList({ episodes, onSelectEpisode }) {
   return (
     <section>
       <h2>Episodes</h2>
 
       <ul>
+        {/* Loop through episodes array */}
         {episodes.map((episode) => (
           <li key={episode.id}>
+            {/* When clicked, save selected episode */}
             <button onClick={() => onSelectEpisode(episode)}>
               Episode {episode.id}: {episode.title}
             </button>
@@ -19,7 +22,9 @@ function EpisodeList({ episodes, slectedEpisode, onSelectEpisode }) {
   );
 }
 
+// Show selected episode details
 function EpisodeDetails({ episode }) {
+  //If no episode selected yet
   if (!episode) {
     return (
       <section>
@@ -29,6 +34,7 @@ function EpisodeDetails({ episode }) {
     );
   }
 
+  // Show selected episode info
   return (
     <section>
       <h2>{episode.title}</h2>
@@ -38,21 +44,22 @@ function EpisodeDetails({ episode }) {
   );
 }
 
+// Main app component
 export default function App() {
-  // TODO
-  const [episodes] = useState(episodeList);
+  // Store all episodes
+  const episodes = episodeList;
+
+  // State for selected episode
   const [selectedEpisode, setSelectedEpisode] = useState(null);
 
   return (
     <main>
       <h1>Dark Echoes</h1>
 
-      <EpisodeList
-        episodes={episodes}
-        selectedEpisode={selectedEpisode}
-        onSelectEpisode={setSelectedEpisode}
-      />
+      {/* Episode list component */}
+      <EpisodeList episodes={episodes} onSelectEpisode={setSelectedEpisode} />
 
+      {/* Episode detail component */}
       <EpisodeDetails episode={selectedEpisode} />
     </main>
   );
